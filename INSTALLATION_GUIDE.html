@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Detection Extension - Visual Installation Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 42px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 40px;
+        }
+
+        .step {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .step:hover {
+            transform: translateX(5px);
+        }
+
+        .step-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            font-size: 20px;
+            margin-right: 15px;
+        }
+
+        .step-title {
+            display: inline-block;
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .step-content {
+            margin-left: 55px;
+            color: #555;
+            font-size: 16px;
+        }
+
+        .code {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+            color: #856404;
+        }
+
+        .success {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 5px solid #28a745;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border-color: #ffc107;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 5px solid #ffc107;
+        }
+
+        .info {
+            background: #d1ecf1;
+            border-color: #17a2b8;
+            color: #0c5460;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 5px solid #17a2b8;
+        }
+
+        .button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px 5px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .feature-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: #667eea;
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .feature-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .feature-desc {
+            color: #666;
+            font-size: 14px;
+        }
+
+        ul, ol {
+            margin: 15px 0 15px 40px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .screenshot-placeholder {
+            background: #f0f0f0;
+            border: 2px dashed #ccc;
+            padding: 40px;
+            text-align: center;
+            border-radius: 10px;
+            margin: 20px 0;
+            color: #999;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid #e0e0e0;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌍 Language Detection Extension</h1>
+        <p class="subtitle">Complete Visual Installation & User Guide</p>
+
+        <!-- Features Section -->
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <div class="feature-title">Complete Extraction</div>
+                <div class="feature-desc">Extracts visible & hidden text from any webpage</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <div class="feature-title">AI-Powered</div>
+                <div class="feature-desc">Uses Google Gemini for 100+ languages</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <div class="feature-title">CSV Export</div>
+                <div class="feature-desc">Auto-downloads results.csv instantly</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <div class="feature-title">100% Free</div>
+                <div class="feature-desc">No subscription, no hidden costs</div>
+            </div>
+        </div>
+
+        <!-- Installation Steps -->
+        <div class="step">
+            <span class="step-number">1</span>
+            <span class="step-title">Get Your FREE API Key</span>
+            <div class="step-content">
+                <p>Visit Google AI Studio to get your free Gemini API key:</p>
+                <div class="code">https://ai.google.dev</div>
+                <ol>
+                    <li>Click <span class="highlight">"Get API Key"</span> (top right corner)</li>
+                    <li>Sign in with your Google account</li>
+                    <li>Create a new project or select existing one</li>
+                    <li>Click <span class="highlight">"Create API Key"</span></li>
+                    <li>Copy the key (starts with "AIza...")</li>
+                </ol>
+                <div class="success">
+                    ✅ <strong>Success!</strong> You now have a free API key with 1,500 requests per day!
+                </div>
+            </div>
+        </div>
+
+        <div class="step">
+            <span class="step-number">2</span>
+            <span class="step-title">Load Extension in Chrome</span>
+            <div class="step-content">
+                <p>Install the extension in Chrome (takes 30 seconds):</p>
+                <ol>
+                    <li>Open Chrome browser</li>
+                    <li>Navigate to:</li>
+                </ol>
+                <div class="code">chrome://extensions/</div>
+                <ol start="3">
+                    <li>Enable <span class="highlight">"Developer mode"</span> (toggle in top-right corner)</li>
+                    <li>Click <span class="highlight">"Load unpacked"</span> button</li>
+                    <li>Browse to folder:</li>
+                </ol>
+                <div class="code">c:\Users\moote\OneDrive\Bureau\iadetectedlanguage</div>
+                <ol start="6">
+                    <li>Click <span class="highlight">"Select Folder"</span></li>
+                </ol>
+                <div class="success">
+                    ✅ <strong>Extension Loaded!</strong> You should see it in your Chrome toolbar.
+                </div>
+            </div>
+        </div>
+
+        <div class="step">
+            <span class="step-number">3</span>
+            <span class="step-title">Configure Your API Key</span>
+            <div class="step-content">
+                <p>Set up the extension (one-time setup):</p>
+                <ol>
+                    <li>Click the extension icon in Chrome toolbar</li>
+                    <li>Paste your API key in the input field</li>
+                    <li>Click outside the field (auto-saves)</li>
+                </ol>
+                <div class="info">
+                    ℹ️ <strong>Note:</strong> Your API key is stored securely in Chrome's local storage and never shared.
+                </div>
+            </div>
+        </div>
+
+        <div class="step">
+            <span class="step-number">4</span>
+            <span class="step-title">Test the Extension</span>
+            <div class="step-content">
+                <p>Try it out on the included test page:</p>
+                <ol>
+                    <li>Open <span class="highlight">test.html</span> (in the extension folder) in Chrome</li>
+                    <li>Click the extension icon</li>
+                    <li>Click <span class="highlight">"Scan Page"</span> button</li>
+                    <li>Wait 10-20 seconds for processing</li>
+                    <li>Check your Downloads folder for <span class="highlight">results.csv</span></li>
+                </ol>
+                <div class="success">
+                    ✅ <strong>Success!</strong> You should see ~50-80 entries with 10 different languages detected!
+                </div>
+            </div>
+        </div>
+
+        <div class="step">
+            <span class="step-number">5</span>
+            <span class="step-title">Use on Real Websites</span>
+            <div class="step-content">
+                <p>Now scan any website you want:</p>
+                <ol>
+                    <li>Navigate to any webpage (e.g., Wikipedia, news sites, your own site)</li>
+                    <li>Click the extension icon</li>
+                    <li>Click <span class="highlight">"Scan Page"</span></li>
+                    <li>Monitor the progress messages</li>
+                    <li>CSV file auto-downloads when complete</li>
+                </ol>
+                <div class="warning">
+                    ⚠️ <strong>Note:</strong> Large pages may take 1-2 minutes. The extension processes up to 500 text entries by default.
+                </div>
+            </div>
+        </div>
+
+        <!-- What Gets Extracted -->
+        <div style="margin-top: 50px;">
+            <h2 style="color: #667eea; margin-bottom: 20px;">📋 What Gets Extracted</h2>
+            <div class="step-content">
+                <ul>
+                    <li>✅ <strong>Visible text:</strong> Paragraphs, headings, divs, spans, links</li>
+                    <li>✅ <strong>Hidden elements:</strong> display:none, visibility:hidden, opacity:0</li>
+                    <li>✅ <strong>Off-screen elements:</strong> position: absolute with negative coordinates</li>
+                    <li>✅ <strong>Attributes:</strong> alt, title, placeholder, aria-label, aria-description</li>
+                    <li>✅ <strong>Script content:</strong> JavaScript code and comments</li>
+                    <li>✅ <strong>Style content:</strong> CSS code and comments</li>
+                    <li>✅ <strong>HTML comments:</strong> &lt;!-- like this --&gt;</li>
+                    <li>✅ <strong>Meta tags:</strong> descriptions, keywords, Open Graph data</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- CSV Output Example -->
+        <div style="margin-top: 50px;">
+            <h2 style="color: #667eea; margin-bottom: 20px;">📊 CSV Output Example</h2>
+            <div class="code">
+text,tag,selector,language<br>
+"Hello World",h1,html > body > div > h1,en<br>
+"Bonjour le monde",p,html > body > div > p:nth-of-type(2),fr<br>
+"こんにちは世界",span,html > body > div > span#greeting,ja<br>
+"Hidden secret text",div,html > body > div.hidden,en<br>
+"This is alt text",img,html > body > img:nth-of-type(1),en
+            </div>
+        </div>
+
+        <!-- Troubleshooting -->
+        <div style="margin-top: 50px;">
+            <h2 style="color: #667eea; margin-bottom: 20px;">🔧 Common Issues</h2>
+            
+            <div class="step-content">
+                <p><strong>❌ "Please enter your Gemini API key first"</strong></p>
+                <p>→ Get a free key from <a href="https://ai.google.dev" target="_blank">ai.google.dev</a></p>
+                
+                <p style="margin-top: 20px;"><strong>❌ "Gemini API error"</strong></p>
+                <p>→ Verify your API key is valid and the Gemini API is enabled in Google Cloud Console</p>
+                
+                <p style="margin-top: 20px;"><strong>❌ No CSV downloaded</strong></p>
+                <p>→ Check your Downloads folder (Ctrl+J in Chrome)</p>
+                
+                <p style="margin-top: 20px;"><strong>❌ Extension not visible</strong></p>
+                <p>→ Check chrome://extensions/ - ensure it's enabled</p>
+                
+                <p style="margin-top: 20px;"><strong>❌ Stuck on "Detecting languages..."</strong></p>
+                <p>→ Wait a bit longer or reload the extension and try again</p>
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div style="margin-top: 50px;">
+            <h2 style="color: #667eea; margin-bottom: 20px; text-align: center;">📚 Documentation</h2>
+            <div style="text-align: center;">
+                <a href="QUICK_START.md" class="button">⚡ Quick Start (3 min)</a>
+                <a href="README.md" class="button">📖 Full Documentation</a>
+                <a href="ADVANCED.md" class="button">🔧 Advanced Config</a>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>🌍 <strong>Language Detection Text Extractor</strong> v1.0.0</p>
+            <p>Production-ready Chrome Extension | November 9, 2025</p>
+            <p style="margin-top: 20px;">
+                <a href="https://ai.google.dev" target="_blank">Get API Key</a> |
+                <a href="chrome://extensions/">Manage Extensions</a> |
+                <a href="test.html">Test Page</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

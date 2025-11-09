@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Page for Language Detection Extension</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 { color: #667eea; }
+        h2 { color: #764ba2; border-bottom: 2px solid #667eea; padding-bottom: 10px; }
+        .hidden { display: none; }
+        .invisible { visibility: hidden; }
+        .transparent { opacity: 0; }
+        .off-screen { position: absolute; left: -9999px; }
+        code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; }
+        .language-sample { margin: 10px 0; padding: 10px; background: #f9f9f9; border-left: 3px solid #667eea; }
+    </style>
+</head>
+<body>
+    <h1>🌍 Language Detection Extension - Test Page</h1>
+    
+    <div class="section">
+        <h2>1. Visible Text Elements</h2>
+        <p>This is a regular paragraph in English.</p>
+        <div>This is a div with some text content.</div>
+        <span>This is a span element.</span>
+        <h3>This is a heading 3</h3>
+    </div>
+
+    <div class="section">
+        <h2>2. Hidden Elements (display:none)</h2>
+        <p class="hidden">This text is hidden with display:none - but should still be extracted!</p>
+        <div class="hidden">Hidden div content - extractable</div>
+    </div>
+
+    <div class="section">
+        <h2>3. Invisible Elements (visibility:hidden)</h2>
+        <p class="invisible">This is invisible but takes up space - should be extracted</p>
+    </div>
+
+    <div class="section">
+        <h2>4. Transparent Elements (opacity:0)</h2>
+        <p class="transparent">This has zero opacity - should be extracted</p>
+    </div>
+
+    <div class="section">
+        <h2>5. Off-Screen Elements</h2>
+        <p class="off-screen">This is positioned off-screen - should be extracted</p>
+    </div>
+
+    <div class="section">
+        <h2>5.5. Inline-Block Display Elements (Like Your Example)</h2>
+        <span id="Lab2" class="champ_text" style="display:inline-block;width:120px;">Mot de passe non valide</span>
+        <p>The text above should be extracted as VISIBLE (not hidden)</p>
+        <span style="display:inline-block;">This is also inline-block</span>
+        <div style="display:inline-block;">Inline-block div text</div>
+    </div>
+
+    <div class="section">
+        <h2>6. Attributes</h2>
+        <img src="placeholder.jpg" alt="This is alt text for an image" title="Image title text">
+        <input type="text" placeholder="This is placeholder text">
+        <button aria-label="This is an aria-label for accessibility">Click Me</button>
+        <div title="This is a title attribute">Hover over me</div>
+    </div>
+
+    <div class="section">
+        <h2>6.5. Input Values with Labels/Spans (Even if Hidden)</h2>
+        
+        <!-- Input with value and label -->
+        <label for="username">Username:</label>
+        <input type="text" id="username" value="john.doe@example.com">
+        
+        <!-- Input with value and hidden label -->
+        <label for="password" style="display:none;">Hidden Password Label</label>
+        <input type="password" id="password" value="mySecretPassword123">
+        
+        <!-- Input with span sibling -->
+        <span style="display:none;">Error message for email</span>
+        <input type="email" value="test@example.com">
+        
+        <!-- Input wrapped in label -->
+        <label style="display:block;">
+          Full Name:
+          <input type="text" value="John Doe">
+        </label>
+        
+        <!-- Textarea with value -->
+        <label for="comments">Comments:</label>
+        <textarea id="comments">This is a comment text that should be extracted</textarea>
+        
+        <!-- Empty inputs (should NOT be extracted) -->
+        <input type="text" value="">
+        <input type="text" placeholder="Empty input">
+        
+        <!-- ASP.NET ViewState inputs (should NOT be extracted) -->
+        <input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPDwUKMTY3NzMyMzk4MmRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQ=">
+        <input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="CA0B0334">
+        <input type="hidden" name="__EVENTVALIDATION" value="/wEdAAJkZGRkZGRkZGRkZGRkZGRkZGRkZGQ=">
+        
+        <!-- CSRF tokens (should NOT be extracted) -->
+        <input type="hidden" name="csrf_token" value="a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6">
+        <input type="hidden" name="_token" value="xyz123abc456def789">
+    </div>
+
+    <div class="section">
+        <h2>7. Multi-Language Content</h2>
+        
+        <div class="language-sample">
+            <strong>English:</strong> Hello, how are you today?
+        </div>
+        
+        <div class="language-sample">
+            <strong>Spanish:</strong> Hola, ¿cómo estás hoy?
+        </div>
+        
+        <div class="language-sample">
+            <strong>French:</strong> Bonjour, comment allez-vous aujourd'hui?
+        </div>
+        
+        <div class="language-sample">
+            <strong>German:</strong> Hallo, wie geht es dir heute?
+        </div>
+        
+        <div class="language-sample">
+            <strong>Italian:</strong> Ciao, come stai oggi?
+        </div>
+        
+        <div class="language-sample">
+            <strong>Japanese:</strong> こんにちは、今日はお元気ですか？
+        </div>
+        
+        <div class="language-sample">
+            <strong>Chinese:</strong> 你好，你今天好吗？
+        </div>
+        
+        <div class="language-sample">
+            <strong>Russian:</strong> Привет, как дела сегодня?
+        </div>
+        
+        <div class="language-sample">
+            <strong>Arabic:</strong> مرحبا، كيف حالك اليوم؟
+        </div>
+        
+        <div class="language-sample">
+            <strong>Portuguese:</strong> Olá, como você está hoje?
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>8. Meta Tags</h2>
+        <!-- These are in the head, but for testing they're mentioned here -->
+    </div>
+
+    <!-- 9. Script tags with text content -->
+    <script>
+        // This JavaScript comment contains text
+        var greeting = "Hello from JavaScript";
+        console.log("This is a console log message");
+        /* Multi-line comment
+           with some text content
+           that should be extracted */
+    </script>
+
+    <!-- 10. Style tags with CSS -->
+    <style>
+        /* CSS comment: This contains some text */
+        .test-class {
+            /* Another comment with content */
+            color: blue;
+        }
+    </style>
+
+    <!-- 11. HTML Comments -->
+    <!-- This is an HTML comment with some text that should be extracted -->
+    <!-- TODO: This is a todo comment -->
+    <!-- FIXME: This is a fixme comment with important information -->
+
+    <div class="section">
+        <h2>Test Instructions</h2>
+        <ol>
+            <li>Save this file as <code>test.html</code></li>
+            <li>Open it in Chrome</li>
+            <li>Click the Language Detection extension icon</li>
+            <li>Enter your Gemini API key</li>
+            <li>Click "Scan Page"</li>
+            <li>Wait for the CSV to download</li>
+            <li>Open <code>results.csv</code> and verify:
+                <ul>
+                    <li>Hidden text is extracted ✓</li>
+                    <li>Invisible text is extracted ✓</li>
+                    <li>Transparent text is extracted ✓</li>
+                    <li>Off-screen text is extracted ✓</li>
+                    <li>Alt, title, placeholder attributes are extracted ✓</li>
+                    <li>Multiple languages are detected correctly ✓</li>
+                    <li>Script and style content is included ✓</li>
+                    <li>Comments are extracted ✓</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+
+    <div class="section">
+        <h2>Expected Results</h2>
+        <p>The CSV file should contain approximately 50-80 entries including:</p>
+        <ul>
+            <li>All visible text from sections 1-7</li>
+            <li>All hidden/invisible/transparent/off-screen text</li>
+            <li>Text from alt, title, placeholder, and aria-label attributes</li>
+            <li>Content from JavaScript comments and code</li>
+            <li>Content from CSS comments</li>
+            <li>HTML comment text</li>
+            <li>Detected languages: en, es, fr, de, it, ja, zh, ru, ar, pt</li>
+        </ul>
+    </div>
+</body>
+</html>
