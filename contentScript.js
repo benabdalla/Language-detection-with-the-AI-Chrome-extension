@@ -246,6 +246,60 @@ function extractAllText() {
     }
   });
   
+  // 1.6. Extract selected option text from select dropdowns
+  const selects = document.querySelectorAll('select');
+  selects.forEach(select => {
+    // Get the selected option(s)
+    const selectedOptions = select.selectedOptions;
+    if (selectedOptions && selectedOptions.length > 0) {
+      Array.from(selectedOptions).forEach(option => {
+        const optionText = option.textContent.trim();
+        if (optionText && !processedTexts.has(optionText)) {
+          processedTexts.add(optionText);
+          results.push({
+            text: optionText,
+            tag: 'select-option',
+            selector: getCssSelector(select),
+            source: 'select-selected-option'
+          });
+        }
+      });
+    }
+    
+    // Also get the label for the select
+    if (select.id) {
+      const label = document.querySelector(`label[for="${select.id}"]`);
+      if (label) {
+        const labelText = label.textContent.trim();
+        if (labelText && !processedTexts.has(labelText)) {
+          processedTexts.add(labelText);
+          results.push({
+            text: labelText,
+            tag: 'label',
+            selector: getCssSelector(label),
+            source: 'select-label',
+            relatedTo: getCssSelector(select)
+          });
+        }
+      }
+    }
+  });
+  
+  // 1.7. Extract table headers
+  const tableHeaders = document.querySelectorAll('th');
+  tableHeaders.forEach(th => {
+    const headerText = th.textContent.trim();
+    if (headerText && !processedTexts.has(headerText)) {
+      processedTexts.add(headerText);
+      results.push({
+        text: headerText,
+        tag: 'th',
+        selector: getCssSelector(th),
+        source: 'table-header'
+      });
+    }
+  });
+  
   // 2. Extract text from script tags (only innerHTML and alert strings)
   const scripts = document.querySelectorAll('script');
   scripts.forEach(script => {

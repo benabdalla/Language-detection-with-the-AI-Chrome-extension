@@ -117,6 +117,87 @@
     </div>
 
     <div class="section">
+        <h2>6.6. Select Dropdowns (Extract Selected Options)</h2>
+        
+        <!-- Select with selected option -->
+        <label for="country">Country:</label>
+        <select id="country">
+            <option value="">-- Choose --</option>
+            <option value="us">United States</option>
+            <option value="fr" selected>France</option>
+            <option value="de">Germany</option>
+            <option value="jp">Japan</option>
+        </select>
+        
+        <!-- Select with selected option -->
+        <label for="language">Language:</label>
+        <select id="language">
+            <option value="en" selected>English</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+        </select>
+        
+        <!-- Multiple select -->
+        <label for="colors">Favorite Colors:</label>
+        <select id="colors" multiple>
+            <option value="red" selected>Red</option>
+            <option value="blue" selected>Blue</option>
+            <option value="green">Green</option>
+        </select>
+    </div>
+
+    <div class="section">
+        <h2>6.7. Table Headers</h2>
+        
+        <table border="1" style="width:100%; border-collapse:collapse;">
+            <thead>
+                <tr>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Email Address</th>
+                    <th>Country</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>John</td>
+                    <td>Doe</td>
+                    <td>john@example.com</td>
+                    <td>USA</td>
+                </tr>
+                <tr>
+                    <td>Marie</td>
+                    <td>Dupont</td>
+                    <td>marie@example.fr</td>
+                    <td>France</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <br>
+        
+        <!-- Another table with different headers -->
+        <table border="1" style="width:100%; border-collapse:collapse;">
+            <thead>
+                <tr>
+                    <th>Product Name</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Laptop</td>
+                    <td>$999</td>
+                    <td>2</td>
+                    <td>$1998</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section">
         <h2>7. Multi-Language Content</h2>
         
         <div class="language-sample">
